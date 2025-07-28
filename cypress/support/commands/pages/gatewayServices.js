@@ -5,8 +5,13 @@ Cypress.Commands.add('clickNewGatewayServiceBtn', () => {
     cy.url().should('include', '/default/services/create');
   })
 
+  Cypress.Commands.add('clickServiceProtocolRadio', () => {
+    cy.get('[data-testid="gateway-service-protocol-radio-label"]').click();
+  })
+
   Cypress.Commands.add('fillFullUrl', (fullUrl) => {
-    cy.get('[data-testid="gateway-service-url-input"]').type(fullUrl)
+    cy.get('[data-testid="gateway-service-url-input"]')
+      .type(fullUrl)
   })
   
  Cypress.Commands.add('clickSaveBtn', () => {
@@ -23,4 +28,18 @@ Cypress.Commands.add('createServicesByFullUrl', (fullUrl) => {
      cy.checkFullUrl()
      cy.fillFullUrl(fullUrl)
      cy.clickSaveBtn()
+})
+
+Cypress.Commands.add('createServicesByProtocol', (host) => {
+     cy.clickNewGatewayServiceBtn()
+     cy.clickServiceProtocolRadio()
+     cy.typeHost("www.google.com")
+     cy.clickSaveBtn()
+
+    
+})
+
+Cypress.Commands.add('typeHost', (host) => {
+  cy.get('[data-testid="gateway-service-host-input"]')
+    .type(host)
 })

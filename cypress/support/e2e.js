@@ -17,3 +17,4 @@
 import './commands'
 import './commands/menuCommands'
 import './commands/pages/gatewayServices'
+import './commands/pages/addRoutes.js'

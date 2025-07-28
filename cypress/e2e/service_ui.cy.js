@@ -4,20 +4,20 @@ describe("Kong Manage test for service UI automation",() => {
         let serviceId
         cy.gotoGatewayServices()
 
-        cy.createServicesByFullUrl("http://localhost:8002/test01")
+        cy.createServicesByFullUrl("http://localhost:8002/test02")
 
         //get service id
         cy.url().then((url) => {
-            cy.log('我的log',url)
             serviceId = url.split('/services/')[1]
-            cy.log('我的serviceid',serviceId)
             cy.wrap(serviceId).as('serviceId')
         })
 
         cy.get('@serviceId').then((serviceId) =>{
             cy.get('.add-route-btn').click()
-        cy.url().should('include',"routes/create").should('include',serviceId)
+            cy.url().should('include',"routes/create").should('include',serviceId)
+            cy.createRouteByBasic('/path')
         })    
     })
+
 
 })
